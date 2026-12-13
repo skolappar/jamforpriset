@@ -605,7 +605,7 @@ function gSpeed() {
     const s = v * m / 60;
     return numT({ prompt: V.speed(num(s), hmText(m)), ans: v, unit: 'km/h', ...tripFix(k, v, m, 'v'), data: { type: 'speed', s, m },
       hints: ['Hastighet = sträcka / tid, med tiden i timmar.', `${hmText(m)} = ${hText(m)}.`, `${num(s)} / ${hNum(m)} = ?`],
-      why: `${num(s)} km / ${hText(m)} = ${v} km/h. Kontroll: ${v} · ${hNum(m)} = ${num(s)} km.`, sol: `${v} km/h`,
+      why: `${hmText(m)} = ${hText(m)}. ${num(s)} km / ${hNum(m)} h = ${v} km/h. Kontroll: ${v} · ${hNum(m)} = ${num(s)} km.`, sol: `${v} km/h`,
       miss: (x) => (about(x, s / m) ? `${num(x)} är kilometer per minut. Gör om tiden till timmar: ${hmText(m)} = ${hText(m)}.` : (m % 60) && about(x, s / wrongH(m)) ? wrongHText(m) : about(x, s * m / 60) ? 'Du multiplicerade. Hastighet = sträcka / tid.' : about(x, m / 60 / s) || about(x, m / s) ? 'Fel håll: hastighet = sträcka / tid.' : null) });
   }
 }
@@ -647,7 +647,7 @@ function gAverage() {
   return numT({ prompt: `En buss kör först <b>${d1} km</b> i <b>${v1} km/h</b> och sedan <b>${d2} km</b> i <b>${v2} km/h</b>. Vad är medelhastigheten för hela resan?`, ans: A, unit: 'km/h', data: { type: 'avg', d1, v1, d2, v2 },
     show: (mm) => mm.set({ veh: 'buss', v: A, m: m1 + m2 }),
     hints: ['Medelhastighet = hela sträckan / hela tiden.', `Tid 1: ${d1} / ${v1} h = ${m1} min. Tid 2: ${d2} / ${v2} h = ${m2} min.`, `${d1 + d2} km på ${m1 + m2} min = ${hText(m1 + m2)}.`],
-    why: `${d1 + d2} km på ${hmText(m1 + m2)} (${hText(m1 + m2)}): ${d1 + d2} / ${hNum(m1 + m2)} = ${A} km/h.`, sol: `${A} km/h`,
+    why: `${d1 + d2} km på ${hmText(m1 + m2)}${hmText(m1 + m2) === hText(m1 + m2) ? '' : ` (${hText(m1 + m2)})`}: ${d1 + d2} / ${hNum(m1 + m2)} = ${A} km/h.`, sol: `${A} km/h`,
     miss: (x) => (about(x, (v1 + v2) / 2) ? 'Du tog medelvärdet av hastigheterna. Men bussen kör olika länge i dem. Medelhastighet = hela sträckan / hela tiden.' : about(x, (d1 + d2) / (m1 + m2)) ? 'Det är km per minut. Gör om tiden till timmar.' : null) });
 }
 // which speed is the fastest (or slowest)? one in km/h, one in m/s, one in km/min
